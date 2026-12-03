@@ -511,12 +511,15 @@
 
   /* ---------- results graph ---------- */
   const plot = $('#rPlot');
-  const SERIES = {
+  // both subjects combined into one line (total A passes); the tooltip still breaks it down
+  const PARTS = {
     lang: { name: 'Sinhala Language', data: [22, 60, 63, 77] },
-    lit: { name: 'Sinhala Lit', data: [10, 52, 88, 129] }
+    lit: { name: 'Sinhala Literature', data: [10, 52, 88, 129] }
+  };
+  const SERIES = {
+    total: { name: 'Total A passes', data: PARTS.lang.data.map((v, i) => v + PARTS.lit.data[i]) }
   };
   const YEARS = [2022, 2023, 2024, 2025];
-  let view; // defined below with the view panel
   let drawn = reduceMotion;
   const chart = plot && (() => {
     let geo = null;
@@ -527,7 +530,7 @@
       if (!W || !H) return;
       const narrow = W < 560;
       const m = { t: 14, r: narrow ? 52 : 132, b: 34, l: 40 };
-      const keys = Object.keys(SERIES).filter(k => view[k]);
+      const keys = Object.keys(SERIES);
       const max = Math.max(...keys.flatMap(k => SERIES[k].data));
       const step = max > 100 ? 25 : 20;
       const top = Math.ceil((max * 1.08) / step) * step;
@@ -602,9 +605,9 @@
       const cross = $('.r-cross', plot);
       cross.setAttribute('x1', cx); cross.setAttribute('x2', cx);
       $$('.r-dot', plot).forEach(d => d.classList.toggle('on', +d.dataset.i === i));
-      tip.innerHTML = `<strong>${YEARS[i]} O/L</strong>` + geo.keys
-        .map(k => ({ k, v: SERIES[k].data[i] })).sort((a, b) => b.v - a.v)
-        .map(({ k, v }) => `<div class="row"><span class="r-swatch s-${k}"></span>${SERIES[k].name}<b>A ${v}</b></div>`).join('');
+      tip.innerHTML = `<strong>${YEARS[i]} O/L</strong>` + Object.keys(PARTS)
+        .map(k => `<div class="row">${PARTS[k].name}<b>A ${PARTS[k].data[i]}</b></div>`).join('')
+        + `<div class="row total"><span class="r-swatch s-total"></span>Total<b>A ${SERIES.total.data[i]}</b></div>`;
       const tw = tip.offsetWidth, th = tip.offsetHeight;
       const topY = Math.min(...geo.keys.map(k => geo.y(SERIES[k].data[i])));
       let left = cx + 14;
@@ -676,20 +679,7 @@
     }
   }
 
-  /* ---------- results graph: legend buttons show or hide each subject's line ---------- */
-  view = { lang: true, lit: true };
-  const syncLines = animate => {
-    $$('.r-key').forEach(b => b.setAttribute('aria-pressed', String(view[b.dataset.series])));
-    chart?.render(animate);
-  };
-  // a line can be hidden, but never both: switching off the last one brings the other back
-  $$('.r-key').forEach(b => b.addEventListener('click', () => {
-    const k = b.dataset.series;
-    view[k] = !view[k];
-    if (!view.lang && !view.lit) view[k === 'lang' ? 'lit' : 'lang'] = true;
-    syncLines(true);
-  }));
-  syncLines();
+  chart?.render();
   try { localStorage.removeItem('kw-view'); } catch (_) { /* old preview-panel settings */ }
 
   /* ---------- misc ---------- */

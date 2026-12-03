@@ -83,7 +83,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/optimized/teacher/hero_split_lang.webp" imagesrcset="assets/optimized/teacher/hero_split_lang_540.webp 540w, assets/optimized/teacher/hero_split_lang.webp 829w" imagesizes="(max-width: 1080px) 62vw, 30vw">
-  <link rel="stylesheet" href="css/styles.css?v=64b5fbd002">
+  <link rel="stylesheet" href="css/styles.css?v=630a5ff501">
   <script>document.documentElement.classList.add('js', 'is-loading');</script>
 </head>
 <body class="hero-v2">
@@ -218,10 +218,10 @@
           <li style="--x:76%;--y:79%;--r:3deg;--i:4">වැලපීම</li>
           <li style="--x:87%;--y:88%;--r:-2deg;--i:5">පද්‍ය</li>
             </ul>
-            <img class="hs-photo" src="assets/optimized/teacher/hero_split_lit.webp" srcset="assets/optimized/teacher/hero_split_lit_540.webp 540w, assets/optimized/teacher/hero_split_lit.webp 829w" sizes="(max-width: 1080px) 62vw, 30vw" width="829" height="1380" alt="" fetchpriority="high" decoding="async">
+            <img class="hs-photo" src="assets/optimized/teacher/hero_split_lang.webp" srcset="assets/optimized/teacher/hero_split_lang_540.webp 540w, assets/optimized/teacher/hero_split_lang.webp 829w" sizes="(max-width: 1080px) 62vw, 30vw" width="829" height="1380" alt="" fetchpriority="high" decoding="async">
           </div>
           <div class="hs-seam"><span class="hs-knot"><i class="hs-chev l"></i><img src="assets/logos/tight_logo_icon_b.png" alt="" width="30" height="30"><i class="hs-chev r"></i></span></div>
-          <div class="hs-name"><strong>Kaushalya Wicramarachchi</strong><span>BA Special · University of Peradeniya</span></div>
+          <div class="hs-name"><img src="assets/logos/name_hand.png" alt="Kaushalya Wicramarachchi · BA (Sp.) University of Peradeniya" width="640" height="296" decoding="async"></div>
         </div>
 
         <div class="hs-copy hs-c-lang" data-side="lang">
@@ -457,21 +457,20 @@
               <h3 class="r-chart-title" id="rChartTitle">A Passes by Year</h3>
               <p class="r-chart-sub">2022 සිට 2025 දක්වා අපගේ සිසුන් ලබාගත් A සාමර්ථ්‍යය ගණන</p>
             </div>
-            <div class="r-legend" role="group" aria-label="Show or hide a subject">
-              <button type="button" class="r-key" data-series="lang" aria-pressed="true"><span class="r-swatch s-lang" aria-hidden="true"></span>Sinhala Language</button>
-              <button type="button" class="r-key" data-series="lit" aria-pressed="true"><span class="r-swatch s-lit" aria-hidden="true"></span>Sinhala Lit</button>
+            <div class="r-legend">
+              <span class="r-key-static"><span class="r-swatch s-total" aria-hidden="true"></span>Sinhala Language + Sinhala Literature</span>
             </div>
           </div>
-          <div class="r-plot" id="rPlot" role="img" aria-label="Line chart of A passes from 2022 to 2025. Sinhala Language: 22, 60, 63, 77. Sinhala Lit: 10, 52, 88, 129."></div>
+          <div class="r-plot" id="rPlot" role="img" aria-label="Line chart of total A passes, Sinhala Language and Sinhala Literature together, from 2022 to 2025: 32, 112, 151, 206."></div>
           <details class="r-table">
             <summary>View as table</summary>
             <table>
-              <thead><tr><th scope="col">Year</th><th scope="col">Sinhala Language</th><th scope="col">Sinhala Lit</th></tr></thead>
+              <thead><tr><th scope="col">Year</th><th scope="col">Sinhala Language</th><th scope="col">Sinhala Lit</th><th scope="col">Total</th></tr></thead>
               <tbody>
-                <tr><th scope="row">2022</th><td>A 22</td><td>A 10</td></tr>
-                <tr><th scope="row">2023</th><td>A 60</td><td>A 52</td></tr>
-                <tr><th scope="row">2024</th><td>A 63</td><td>A 88</td></tr>
-                <tr><th scope="row">2025</th><td>A 77</td><td>A 129</td></tr>
+                <tr><th scope="row">2022</th><td>A 22</td><td>A 10</td><td>A 32</td></tr>
+                <tr><th scope="row">2023</th><td>A 60</td><td>A 52</td><td>A 112</td></tr>
+                <tr><th scope="row">2024</th><td>A 63</td><td>A 88</td><td>A 151</td></tr>
+                <tr><th scope="row">2025</th><td>A 77</td><td>A 129</td><td>A 206</td></tr>
               </tbody>
             </table>
           </details>
@@ -1007,6 +1006,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=1e0a66b16a" defer></script>
+  <script src="js/main.js?v=967659ea52" defer></script>
 </body>
 </html>
