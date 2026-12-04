@@ -92,14 +92,31 @@
   if (pre) {
     const t0 = performance.now(), MIN = reduceMotion ? 0 : 700;
     let finished = false;
+    const bar = $('.pl-bar i', pre);
+    // the bar finishes from wherever it is (no snap, which iPhone Safari showed), and only then
+    // does the screen fade, so the two never fight each other
+    const fillBar = () => new Promise(done => {
+      if (!bar || reduceMotion || !bar.animate) return done();
+      const creep = bar.getAnimations ? bar.getAnimations()[0] : null;
+      creep?.pause();
+      const m = getComputedStyle(bar).transform;            // e.g. matrix(0.42, 0, 0, 1, 0, 0)
+      const from = m && m !== 'none' ? parseFloat(m.slice(7)) || 0 : 0;
+      creep?.cancel();
+      bar.style.animation = 'none';
+      bar.style.transform = `scaleX(${from})`;
+      const fill = bar.animate([{ transform: `scaleX(${from})` }, { transform: 'scaleX(1)' }],
+        { duration: 260 + (1 - from) * 220, easing: 'cubic-bezier(.3, .7, .4, 1)', fill: 'forwards' });
+      fill.onfinish = () => setTimeout(done, 90);
+      fill.oncancel = done;
+    });
     const finish = () => {
       if (finished) return;
       finished = true;
-      setTimeout(() => {
+      setTimeout(() => fillBar().then(() => {
         pre.classList.add('is-done');
         ready();
-        setTimeout(() => pre.remove(), reduceMotion ? 300 : 1400);
-      }, Math.max(0, MIN - (performance.now() - t0)));
+        setTimeout(() => pre.remove(), reduceMotion ? 300 : 700);
+      }), Math.max(0, MIN - (performance.now() - t0)));
     };
     const photos = $$('.hs-photo');
     Promise.all(photos.map(img => img.complete ? 1 : new Promise(r => {
