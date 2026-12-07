@@ -43,6 +43,8 @@ body{margin:0;background:var(--paper);color:#141414;font:16px/1.55 'Plus Jakarta
 .side{position:sticky;top:0;height:100vh;overflow-y:auto;border-left:1px solid var(--line);background:#fff;padding:26px 22px;display:flex;flex-direction:column;gap:20px}
 .side-t{margin:0;font-size:20px;font-weight:800}
 .side .lab{flex-direction:column;gap:0}
+.whole{display:block;text-align:center;padding:12px 16px;border-radius:999px;border:2px solid var(--k);color:var(--k);font-weight:800;font-size:15px;text-decoration:none}
+.whole:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 .side .chips{display:grid;grid-template-columns:1fr 1fr;margin-top:14px}
 .side .tone{margin-top:14px;flex-wrap:nowrap}
 .side .tone button{flex:1;padding:0 8px}
@@ -138,6 +140,7 @@ input[type=range]:focus-visible{outline:3px solid var(--y);outline-offset:4px;bo
 </main>
   <aside class="side" aria-label="Pick the black">
     <p class="side-t">Pick the black</p>
+    <a class="whole" href="/?pick">See the whole website in this black →</a>
     <div>
       <p class="lab"><label for="m">Darkness meter</label><span id="pct"></span></p>
       <input id="m" type="range" min="0" max="64" step="1" value="20" aria-describedby="pct">
