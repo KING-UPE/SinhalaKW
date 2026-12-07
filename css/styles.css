@@ -1960,11 +1960,8 @@ h1, h2, h3, p, figure { margin: 0; }
 .contact .eyebrow::before, .hs-c-lang .hs-title::after { background: var(--ink); }
 
 /* social icons in their real brand colours */
-.socials a[aria-label="WhatsApp Channel"] { background: #25D366; }
-.socials a[aria-label="YouTube"] { background: #FF0000; }
-.socials a[aria-label="Facebook"] { background: #1877F2; }
-.socials a[aria-label="TikTok"] { background: #010101; }
-.socials a[aria-label="Instagram"] { background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%); }
-.socials a { color: #fff; }
-.socials a:hover { filter: none; }
+/* social links: each network's own full-colour logo on a white circle */
+.socials a { width: 52px; height: 52px; background: #fff; color: inherit; }
+.socials a:hover { background: #fff; filter: none; }
+.socials .logo { width: 28px; height: 28px; display: block; }
 .c-ic:has(use[href="#i-wa"]) { color: #25D366; }

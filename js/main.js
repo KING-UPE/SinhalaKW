@@ -449,7 +449,7 @@
     }
     // send through WhatsApp: opens a chat with the details filled in (must happen inside the click)
     const msg = [
-      'ආයුබෝවන්! (සිංහල KW වෙබ් අඩවියෙන්)',
+      'ආයුබෝවන්! (sinhalakw.lk වෙබ් අඩවියෙන්)',
       '',
       `නම: ${name.value.trim()}`,
       `දුරකථන අංකය: ${phone.value.trim()}`,
