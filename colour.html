@@ -33,11 +33,19 @@
    IDEA: a paint-shop colour chip, held against a small copy of the real Sinhala KW page.
    PICTURE: a live mini Sinhala KW hero, results card and buttons painted in the chosen black.
    COLOUR and TYPE: the site's own: yellow #FFC20E, white, the chosen black; Plus Jakarta Sans + Noto Sans Sinhala.
-   LAYOUT: preview on top (the picture), then the meter, presets and the big code with Copy. Always light, so the black is judged true. */
+   LAYOUT: the page preview on the left; a simple side bar on the right holds the meter, presets, the code and Copy, so the page changes in view while you pick. Always light, so the black is judged true. */
 :root{color-scheme:light;--y:#FFC20E;--k:#141414;--paper:#fff;--line:#e6e6e6}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:#141414;font:16px/1.55 'Plus Jakarta Sans','Noto Sans Sinhala',system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(22px,4vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:100vh}
+.band{padding:clamp(22px,4vw,48px) max(4vw,16px);max-width:1100px;width:100%;margin:0 auto}
+/* the side bar: stays in view while the page scrolls */
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;border-left:1px solid var(--line);background:#fff;padding:26px 22px;display:flex;flex-direction:column;gap:20px}
+.side-t{margin:0;font-size:20px;font-weight:800}
+.side .lab{flex-direction:column;gap:0}
+.side .chips{display:grid;grid-template-columns:1fr 1fr;margin-top:14px}
+.side .tone{margin-top:14px;flex-wrap:nowrap}
+.side .tone button{flex:1;padding:0 8px}
 h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
 .si{font-family:'Noto Sans Sinhala',sans-serif}
 .lede{margin:0;max-width:62ch}
@@ -68,7 +76,6 @@ h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
 .text .btn{display:inline-block;margin-top:10px;background:var(--y);color:var(--k);font-weight:700;font-size:13px;border-radius:999px;padding:7px 14px}
 
 /* the meter */
-.pick{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-top:26px}
 .lab{font-weight:700;font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between;gap:10px}
 .lab span{font-weight:500}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:0}
@@ -89,10 +96,10 @@ input[type=range]:focus-visible{outline:3px solid var(--y);outline-offset:4px;bo
 
 /* the result */
 .result{border-radius:22px;overflow:hidden;border:1px solid var(--line)}
-.sw{height:clamp(110px,14vw,150px);background:var(--k);display:flex;align-items:flex-end;padding:14px 16px;color:#fff;font-size:13px;font-weight:600}
+.sw{height:84px;background:var(--k);display:flex;align-items:flex-end;padding:14px 16px;color:#fff;font-size:13px;font-weight:600}
 .code{padding:16px}
 .code small{display:block;font-size:13px;font-weight:600}
-.hex{font-size:clamp(32px,4.6vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hex{font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .copy{width:100%;min-height:52px;margin-top:12px;border:0;border-radius:999px;background:var(--y);color:#141414;font:800 16px inherit;cursor:pointer}
 .copy.done{background:#141414;color:#fff}
 .how{margin:10px 0 0;font-size:14px}
@@ -101,15 +108,17 @@ input[type=range]:focus-visible{outline:3px solid var(--y);outline-offset:4px;bo
 .msg[hidden]{display:none}
 .msg code{display:block;margin-top:6px;padding:10px 12px;border-radius:10px;background:#f4f4f4;font-size:14px;user-select:all}
 
-@media(max-width:700px){.pick{grid-template-columns:1fr}.strip{grid-template-columns:1fr}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static;height:auto;border-left:0;border-top:1px solid var(--line);padding:24px max(4vw,16px) 32px}}
+@media(max-width:700px){.strip{grid-template-columns:1fr}}
 @media(max-width:460px){.hero{grid-template-columns:1fr}.lit{align-items:flex-start;text-align:left}.moon{top:auto;bottom:18%}}
 @media(prefers-reduced-motion:no-preference){.site *,.sw{transition:background-color .25s ease}}
 </style>
 </head>
 <body>
+<div class="layout">
 <main class="band">
   <h1>Choose the website's black</h1>
-  <p class="lede">Move the meter until the black looks right on the page below. Then press <b>Copy colour code</b> and send it back to us on WhatsApp.
+  <p class="lede">Move the meter until the black looks right on the page. Then press <b>Copy colour code</b> and send it back to us on WhatsApp.
     <span class="si" lang="si">පහත පිටුවේ කළු පැහැය හොඳින් පෙනෙන තෙක් මීටරය චලනය කරන්න. ඉන්පසු <b>Copy colour code</b> ඔබා එය අපට WhatsApp කරන්න.</span></p>
 
   <!-- the picture: a small copy of the Sinhala KW page, painted in the chosen black -->
@@ -126,7 +135,9 @@ input[type=range]:focus-visible{outline:3px solid var(--y);outline-offset:4px;bo
     </div>
   </div>
 
-  <section class="pick">
+</main>
+  <aside class="side" aria-label="Pick the black">
+    <p class="side-t">Pick the black</p>
     <div>
       <p class="lab"><label for="m">Darkness meter</label><span id="pct"></span></p>
       <input id="m" type="range" min="0" max="64" step="1" value="20" aria-describedby="pct">
@@ -151,9 +162,8 @@ input[type=range]:focus-visible{outline:3px solid var(--y);outline-offset:4px;bo
           <span class="si" lang="si">එය WhatsApp හි paste කර අපට එවන්න.</span></p>
         <p class="msg" id="msg" hidden>Copy did not work here. Press and hold the line below to copy it:<code id="line"></code></p>
       </div>
-    </div>
-  </section>
-</main>
+  </aside>
+</div>
 
 <script>
 {
