@@ -1,6 +1,6 @@
 /* =========================================================
    Sinhala KW · minimal theme
-   Yellow #FFC20E · Black #141414 · White #fff (strict: no tints or shades)
+   Yellow #FFC20E · Black #14161A · White #fff (strict: no tints or shades)
    ========================================================= */
 
 :root {
@@ -10,7 +10,7 @@
   --navy: var(--ink);
   --navy-2: var(--ink);
   --navy-deep: var(--ink);
-  --ink: #141414;   /* the site black: change this one value to change every black */
+  --ink: #14161A;   /* the site black (client chose 2026-12-07): change this one value to change every black */
   --muted: var(--ink);
   --line: var(--ink);
   --bg: #fff;

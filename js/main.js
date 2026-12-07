@@ -704,11 +704,11 @@
      that one value repaints the whole page. Normal visitors never see this. */
   if (new URLSearchParams(location.search).has('pick')) {
     const root = document.documentElement;
-    const PRESETS = [['Pure black', 0], ['Night', 10], ['Soft (now)', 20], ['Charcoal', 28], ['Graphite', 38], ['Slate', 50]];
+    const PRESETS = [['Pure black', 0], ['Night', 10], ['Soft', 20], ['Charcoal', 28], ['Graphite', 38], ['Slate', 50]];
     const TONES = { neutral: [0, 0, 0], warm: [4, 2, -2], cool: [-2, 0, 4] };
     const clamp = n => Math.max(0, Math.min(255, n));
     const hexOf = (v, t) => '#' + TONES[t].map(o => clamp(v + (v ? o : 0)).toString(16).padStart(2, '0')).join('').toUpperCase();
-    let v = 20, tone = 'neutral';
+    let v = 20, tone = 'cool';   // the chosen site black, #14161A
     try {
       const saved = JSON.parse(localStorage.getItem('kw-black') || 'null');
       if (saved && TONES[saved.tone] && saved.v >= 0 && saved.v <= 64) { v = +saved.v; tone = saved.tone; }

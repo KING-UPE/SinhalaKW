@@ -13,14 +13,14 @@
 <meta property="og:url" content="https://sinhalakw.lk/colour.html">
 <meta property="og:title" content="Choose the Website Black | Sinhala KW">
 <meta property="og:description" content="Move the darkness meter, see the Sinhala KW website in that black, then copy the colour code and send it back.">
-<meta property="og:image" content="https://sinhalakw.lk/assets/og-image-v2.jpg">
+<meta property="og:image" content="https://sinhalakw.lk/assets/og-image-v3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kaushalya Wicramarachchi: Sinhala Language and Sinhala Literature, Sinhala KW">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Choose the Website Black | Sinhala KW">
 <meta name="twitter:description" content="Move the darkness meter, see the site in that black, then copy the colour code.">
-<meta name="twitter:image" content="https://sinhalakw.lk/assets/og-image-v2.jpg">
+<meta name="twitter:image" content="https://sinhalakw.lk/assets/og-image-v3.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -34,7 +34,7 @@
    PICTURE: a live mini Sinhala KW hero, results card and buttons painted in the chosen black.
    COLOUR and TYPE: the site's own: yellow #FFC20E, white, the chosen black; Plus Jakarta Sans + Noto Sans Sinhala.
    LAYOUT: the page preview on the left; a simple side bar on the right holds the meter, presets, the code and Copy, so the page changes in view while you pick. Always light, so the black is judged true. */
-:root{color-scheme:light;--y:#FFC20E;--k:#141414;--paper:#fff;--line:#e6e6e6}
+:root{color-scheme:light;--y:#FFC20E;--k:#14161A;--paper:#fff;--line:#e6e6e6}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:#141414;font:16px/1.55 'Plus Jakarta Sans','Noto Sans Sinhala',system-ui,sans-serif;overflow-x:clip}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:100vh}
@@ -149,9 +149,9 @@ input[type=range]:focus-visible{outline:3px solid var(--y);outline-offset:4px;bo
       <div class="chips" role="group" aria-label="Ready-made shades" id="chips"></div>
 
       <div class="tone" role="group" aria-label="Tone">
-        <button type="button" data-t="neutral" aria-pressed="true">Neutral</button>
+        <button type="button" data-t="neutral" aria-pressed="false">Neutral</button>
         <button type="button" data-t="warm" aria-pressed="false">Warm</button>
-        <button type="button" data-t="cool" aria-pressed="false">Cool</button>
+        <button type="button" data-t="cool" aria-pressed="true">Cool</button>
       </div>
     </div>
 
@@ -159,7 +159,7 @@ input[type=range]:focus-visible{outline:3px solid var(--y);outline-offset:4px;bo
       <div class="sw" id="sw">Chosen black</div>
       <div class="code">
         <small>Colour code</small>
-        <div class="hex" id="hex">#141414</div>
+        <div class="hex" id="hex">#14161A</div>
         <button type="button" class="copy" id="copy">Copy colour code</button>
         <p class="how">Paste it in WhatsApp and send it to us.
           <span class="si" lang="si">එය WhatsApp හි paste කර අපට එවන්න.</span></p>
@@ -173,7 +173,7 @@ input[type=range]:focus-visible{outline:3px solid var(--y);outline-offset:4px;bo
   const PRESETS = [
     { name: 'Pure black', v: 0 },
     { name: 'Night', v: 10 },
-    { name: 'Soft (now)', v: 20 },
+    { name: 'Soft', v: 20 },
     { name: 'Charcoal', v: 28 },
     { name: 'Graphite', v: 38 },
     { name: 'Slate', v: 50 }
@@ -182,7 +182,7 @@ input[type=range]:focus-visible{outline:3px solid var(--y);outline-offset:4px;bo
   const m = document.getElementById('m'), hexEl = document.getElementById('hex'), pct = document.getElementById('pct');
   const chips = document.getElementById('chips'), copyBtn = document.getElementById('copy');
   const msg = document.getElementById('msg'), line = document.getElementById('line');
-  let tone = 'neutral';
+  let tone = 'cool';   // the chosen site black, #14161A
 
   const clamp = n => Math.max(0, Math.min(255, n));
   const hexOf = (v, t) => '#' + TONES[t].map(o => clamp(v + (v ? o : 0)).toString(16).padStart(2, '0')).join('').toUpperCase();
