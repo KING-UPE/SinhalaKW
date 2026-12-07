@@ -160,7 +160,7 @@ h1, h2, h3, p, figure { margin: 0; }
 .mobile-nav { display: flex; flex-direction: column; }
 .mobile-nav a {
   /* scales with screen height too, so all eight links and both buttons fit on short phones */
-  font-size: clamp(19px, min(7vw, 3.7svh), 34px); font-weight: 800; line-height: 1.25;
+  font-size: clamp(17px, min(5.2vw, 2.8svh), 24px); font-weight: 700; line-height: 1.3;
   padding: clamp(5px, 1.15svh, 12px) 0;
   border-bottom: 1px solid var(--line);
 }
