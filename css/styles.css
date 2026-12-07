@@ -1965,3 +1965,10 @@ h1, h2, h3, p, figure { margin: 0; }
 .socials a:hover { background: #fff; filter: none; }
 .socials .logo { width: 28px; height: 28px; display: block; }
 .c-ic:has(use[href="#i-wa"]) { color: #25D366; }
+
+/* phones and tablets: the hero is exactly one screen tall. The photo area takes whatever
+   the two subject tiles leave; svh keeps it right when the browser bars show or hide. */
+@media (max-width: 1080px) {
+  .hv2 { height: 100vh; height: 100svh; min-height: 560px; max-height: 1100px; grid-template-rows: minmax(0, 1fr) auto; }
+  .hs-stage { height: auto; min-height: 0; }
+}
