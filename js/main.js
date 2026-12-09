@@ -378,7 +378,7 @@
     video.addEventListener('ended', () => card.classList.remove('is-playing'));
   }
 
-  /* ---------- Student LMS · Coming Soon modal ---------- */
+  /* ---------- Student LMS · now live popup ---------- */
   const cs = $('#lmsModal');
   const csDialog = cs && $('.cs-dialog', cs);
   let csLastFocus = null;
@@ -406,6 +406,26 @@
     openCs(btn);
   }));
   if (cs) $$('[data-cs-close]', cs).forEach(el => el.addEventListener('click', closeCs));
+
+  // first visit: show the "LMS is now live" popup once, a moment after the loading screen
+  const LMS_SEEN = 'kw-lms-live-seen';
+  let lmsSeen = false;
+  try { lmsSeen = localStorage.getItem(LMS_SEEN) === '1'; } catch (_) { /* private mode: show it */ }
+  if (cs && !lmsSeen) {
+    const showLms = () => setTimeout(() => {
+      if (document.body.classList.contains('modal-open') || document.body.classList.contains('menu-open')) return;
+      openCs(null);
+      try { localStorage.setItem(LMS_SEEN, '1'); } catch (_) { /* private mode */ }
+    }, 1600);
+    const html = document.documentElement;
+    if (!html.classList.contains('is-loading')) showLms();
+    else {
+      const mo = new MutationObserver(() => {
+        if (!html.classList.contains('is-loading')) { mo.disconnect(); showLms(); }
+      });
+      mo.observe(html, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
   document.addEventListener('keydown', e => {
     if (!cs?.classList.contains('is-open')) return;
     if (e.key === 'Escape') { closeCs(); return; }

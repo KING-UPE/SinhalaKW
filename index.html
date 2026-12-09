@@ -83,7 +83,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/optimized/teacher/hero_split_lang.webp" imagesrcset="assets/optimized/teacher/hero_split_lang_540.webp 540w, assets/optimized/teacher/hero_split_lang.webp 829w" imagesizes="(max-width: 1080px) 62vw, 30vw">
-  <link rel="stylesheet" href="css/styles.css?v=c043fa429e">
+  <link rel="stylesheet" href="css/styles.css?v=fbe5c7c08b">
   <script>document.documentElement.classList.add('js', 'is-loading');</script>
 </head>
 <body class="hero-v2">
@@ -143,7 +143,7 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-outline btn-sm lms-header-btn hide-sm" data-lms-trigger aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-lms"/></svg><span>Student LMS</span><em class="soon-tag">Soon</em></button>
+        <a class="lms-3d" href="https://student.sinhalakw.lk/" target="_blank" rel="noopener" aria-label="Student LMS, now live"><svg class="ic" aria-hidden="true"><use href="#i-lms"/></svg><span class="lms-3d-txt"><span class="lms-3d-full">Student </span>LMS</span><em class="live-tag"><i aria-hidden="true"></i>Live</em></a>
         <a href="#contact" class="btn btn-dark btn-sm hide-sm">Contact Us</a>
         <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
           <span></span><span></span>
@@ -166,9 +166,9 @@
     </nav>
     <div class="mobile-menu-foot">
       <a href="tel:+94743624117" class="btn btn-dark btn-block"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>Hotline · 074 362 4117</span></a>
-      <button type="button" class="btn btn-primary btn-block" data-lms-trigger aria-haspopup="dialog">
-        <svg class="ic" aria-hidden="true"><use href="#i-lms"/></svg><span>Student LMS · Coming Soon</span>
-      </button>
+      <a class="btn btn-primary btn-block" href="https://student.sinhalakw.lk/" target="_blank" rel="noopener">
+        <svg class="ic" aria-hidden="true"><use href="#i-lms"/></svg><span>Student LMS · Log in</span>
+      </a>
     </div>
   </div>
 
@@ -848,7 +848,7 @@
           </details>
           <details class="qa reveal">
             <summary><span>පන්තියට ලියාපදිංචි වන්නේ කෙසේද?</span><i aria-hidden="true"></i></summary>
-            <p>පන්ති ලියාපදිංචිය ළඟදීම student.sinhalakw.lk ශිෂ්‍ය පද්ධතිය (Student LMS) හරහා සිදු කෙරේ. එතෙක් තොරතුරු ලබාගැනීමට <a href="https://wa.me/message/GLVS7R45XIDAG1" target="_blank" rel="noopener">074 362 4117</a> අංකයට WhatsApp පණිවිඩයක් යොමු කරන්න.</p>
+            <p>පන්ති ලියාපදිංචිය දැන් <a href="https://student.sinhalakw.lk/student/register" target="_blank" rel="noopener">student.sinhalakw.lk</a> ශිෂ්‍ය පද්ධතිය (Student LMS) හරහා සිදු කෙරේ. වැඩි විස්තර සඳහා <a href="https://wa.me/message/GLVS7R45XIDAG1" target="_blank" rel="noopener">074 362 4117</a> අංකයට WhatsApp පණිවිඩයක් යොමු කරන්න.</p>
           </details>
         </div>
       </div>
@@ -914,8 +914,8 @@
 
             <div class="reg-soon">
               <span class="reg-soon-ic" aria-hidden="true"><svg class="ic"><use href="#i-lms"/></svg></span>
-              <span class="reg-soon-txt"><strong>Student Registration</strong><span>පන්ති ලියාපදිංචිය ළඟදීම Student LMS හරහා සිදු කෙරේ.</span></span>
-              <button type="button" class="reg-soon-btn" data-lms-trigger aria-haspopup="dialog">Coming Soon</button>
+              <span class="reg-soon-txt"><strong>Student Registration</strong><span>පන්ති ලියාපදිංචිය දැන් Student LMS හරහා සිදු කෙරේ.</span></span>
+              <a class="reg-soon-btn" href="https://student.sinhalakw.lk/student/register" target="_blank" rel="noopener">Register</a>
             </div>
           </form>
         </div>
@@ -946,12 +946,12 @@
     <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>
   </a>
 
-  <button type="button" class="lms-fab" data-lms-trigger aria-haspopup="dialog" aria-label="Student LMS, coming soon">
+  <a class="lms-fab" href="https://student.sinhalakw.lk/" target="_blank" rel="noopener" aria-label="Student LMS, now live">
     <span class="lms-fab-pulse" aria-hidden="true"></span>
     <svg class="ic" aria-hidden="true"><use href="#i-lms"/></svg>
     <span class="lms-fab-text">Student LMS</span>
-    <em class="soon-tag">Soon</em>
-  </button>
+    <em class="soon-tag">Live</em>
+  </a>
 
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image viewer">
@@ -964,7 +964,7 @@
     <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
   </div>
 
-  <!-- ============ STUDENT LMS · COMING SOON (exercise-book page) ============ -->
+  <!-- ============ STUDENT LMS · NOW LIVE popup (exercise-book page), shown once on a first visit ============ -->
   <div class="cs-modal" id="lmsModal" aria-hidden="true">
     <div class="cs-backdrop" data-cs-close></div>
     <div class="cs-dialog" role="dialog" aria-modal="true" aria-labelledby="csTitle" aria-describedby="csDesc">
@@ -977,7 +977,7 @@
 
       <div class="cs-main">
         <p class="cs-url">student.sinhalakw.lk</p>
-        <h2 class="cs-title" id="csTitle"><span class="cs-hl">ළඟදීම</span><span class="sr-only">: Student LMS</span></h2>
+        <h2 class="cs-title" id="csTitle"><span class="cs-hl">දැන් සජීවීයි</span><span class="sr-only">: Student LMS is now live</span></h2>
         <p class="cs-desc" id="csDesc">student.sinhalakw.lk යනු අප සිසුන් සඳහාම වෙන්වූ නව Online පද්ධතියයි. එහිදී ඔබට,</p>
         <ul class="cs-list">
           <li><svg class="cs-tick" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 15c2.6 1.6 4.6 4 6 7.5C13 13 18 7 25 3.5"/></svg>සජීවී සහ HD පටිගත කළ පන්ති නැරඹීම</li>
@@ -987,13 +987,16 @@
       </div>
 
       <div class="cs-foot">
-        <p>එතෙක් පන්ති ලියාපදිංචිය සඳහා WhatsApp වෙත යොමු කරන්න</p>
-        <a class="cs-phone" href="https://wa.me/94743624117" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>074 362 4117</a>
-        <a class="cs-channel" href="https://whatsapp.com/channel/0029VajTCfCADTOA3ZcOol3W" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp Channel එකට එක්වන්න</span></a>
+        <p>ඔබේ ගිණුම සාදා අදම ආරම්භ කරන්න</p>
+        <div class="cs-actions">
+          <a class="cs-btn cs-btn-main" href="https://student.sinhalakw.lk/student/register" target="_blank" rel="noopener">Register</a>
+          <a class="cs-btn" href="https://student.sinhalakw.lk/student/login" target="_blank" rel="noopener">Log in</a>
+        </div>
+        <a class="cs-channel" href="https://wa.me/94743624117" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span>උදව් අවශ්‍යද? WhatsApp 074 362 4117</span></a>
       </div>
     </div>
   </div>
 
-  <script src="js/main.js?v=74820441ee" defer></script>
+  <script src="js/main.js?v=050def24a9" defer></script>
 </body>
 </html>
