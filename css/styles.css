@@ -1956,7 +1956,7 @@ h1, h2, h3, p, figure { margin: 0; }
 .lms-3d {
   position: relative; isolation: isolate; overflow: hidden;
   display: inline-flex; align-items: center; gap: 8px;
-  height: 44px; padding: 0 7px 0 15px; border-radius: 999px;
+  height: 44px; padding: 0 12px 0 16px; border-radius: 999px;
   background: #FFC20E; color: var(--ink); border: 2px solid var(--ink);
   font-size: 14px; font-weight: 800; white-space: nowrap;
   box-shadow: 0 5px 0 var(--ink);
@@ -1973,10 +1973,13 @@ h1, h2, h3, p, figure { margin: 0; }
 .lms-3d:hover { transform: translateY(-5px); box-shadow: 0 7px 0 var(--ink); }
 .lms-3d:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); transition-duration: .06s; }
 .lms-3d:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+/* the arrow nudges forward on hover, a hint that it takes you somewhere */
+.lms-3d .lms-arrow { width: 18px; height: 18px; transition: transform .2s var(--ease); }
+.lms-3d:hover .lms-arrow { transform: translateX(3px); }
 /* the same button floating at the bottom right, always on screen */
 .lms-3d.lms-fab {
   position: fixed; z-index: 40; right: 24px; bottom: calc(24px + env(safe-area-inset-bottom));
-  height: 48px; padding: 0 20px; font-size: 15px;
+  height: 48px; padding: 0 16px 0 20px; font-size: 15px;
   box-shadow: 0 5px 0 var(--ink), 0 0 0 2px #fff;
   transition: transform .15s var(--ease), box-shadow .15s var(--ease), opacity .35s, visibility .35s;
 }
@@ -1984,9 +1987,10 @@ h1, h2, h3, p, figure { margin: 0; }
 .lms-3d.lms-fab:active { box-shadow: 0 0 0 var(--ink), 0 0 0 2px #fff; }
 .menu-open .lms-fab, .modal-open .lms-fab { opacity: 0; visibility: hidden; pointer-events: none; }
 @media (max-width: 640px) {
-  .lms-3d { height: 40px; padding: 0 5px 0 11px; gap: 6px; font-size: 13px; box-shadow: 0 4px 0 var(--ink); }
+  .lms-3d { height: 40px; padding: 0 10px 0 13px; gap: 5px; font-size: 13px; box-shadow: 0 4px 0 var(--ink); }
   .lms-3d:hover { box-shadow: 0 6px 0 var(--ink); }
-  .lms-3d.lms-fab { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); height: 44px; padding: 0 16px; font-size: 14px; }
+  .lms-3d.lms-fab { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); height: 44px; padding: 0 12px 0 16px; font-size: 14px; }
+  .lms-3d .lms-arrow { width: 16px; height: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lms-3d::after { display: none; }
